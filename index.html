@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Control</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 400px; }
+        .header { text-align: center; margin-bottom: 25px; }
+        .number-display { background: #e8f5e9; padding: 15px; border-radius: 8px; margin-bottom: 25px; text-align: center; }
+        .number-display span { font-size: 24px; font-weight: bold; color: #2e7d32; }
+        .control-panel { margin-bottom: 25px; }
+        .control-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; }
+        .control-label { font-weight: bold; color: #444; }
+        .control-btn { padding: 8px 15px; background: #2196F3; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .control-btn:hover { background: #0b7dda; }
+        .danger-btn { background: #f44336; }
+        .danger-btn:hover { background: #da190b; }
+        .success-btn { background: #4CAF50; }
+        .success-btn:hover { background: #45a049; }
+        .back-btn { width: 100%; padding: 12px; background: #607d8b; color: white; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .back-btn:hover { background: #546e7a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>नंबर कंट्रोल पैनल</h2>
+            <p>टार्गेट नंबर का प्रबंधन</p>
+        </div>
+        
+        <div class="number-display">
+            <div>टार्गेट नंबर:</div>
+            <span id="displayNumber"></span>
+        </div>
+        
+        <div class="control-panel">
+            <div class="control-item">
+                <div class="control-label">रिचार्ज स्टेटस</div>
+                <button class="control-btn success-btn" onclick="changeStatus('active')">सक्रिय करें</button>
+            </div>
+            
+            <div class="control-item">
+                <div class="control-label">बैलेंस चेक</div>
+                <button class="control-btn" onclick="checkBalance()">चेक करें</button>
+            </div>
+            
+            <div class="control-item">
+                <div class="control-label">प्लान बदलें</div>
+                <button class="control-btn" onclick="changePlan()">बदलें</button>
+            </div>
+            
+            <div class="control-item">
+                <div class="control-label">नंबर ब्लॉक</div>
+                <button class="control-btn danger-btn" onclick="blockNumber()">ब्लॉक करें</button>
+            </div>
+        </div>
+        
+        <button class="back-btn" onclick="goBack()">वापस जाएं</button>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetNumber = urlParams.get('number');
+        
+        if(targetNumber) {
+            document.getElementById('displayNumber').textContent = targetNumber;
+        } else {
+            document.getElementById('displayNumber').textContent = "नंबर नहीं मिला";
+        }
+        
+        function changeStatus(status) {
+            alert(`नंबर ${targetNumber} को ${status === 'active' ? 'सक्रिय' : 'निष्क्रिय'} किया गया`);
+        }
+        
+        function checkBalance() {
+            alert(`नंबर ${targetNumber} का बैलेंस चेक किया जा रहा है...`);
+        }
+        
+        function changePlan() {
+            const newPlan = prompt("नया प्लान दर्ज करें:");
+            if(newPlan) {
+                alert(`नंबर ${targetNumber} का प्लान बदलकर "${newPlan}" किया गया`);
+            }
+        }
+        
+        function blockNumber() {
+            if(confirm(`क्या आप वाकई नंबर ${targetNumber} को ब्लॉक करना चाहते हैं?`)) {
+                alert(`नंबर ${targetNumber} ब्लॉक किया गया`);
+            }
+        }
+        
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
